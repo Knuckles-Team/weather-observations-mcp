@@ -120,7 +120,9 @@ def test_an_argument_outside_the_nhc_character_set_refuses(name: str) -> None:
 
 # spec: CONN-WEATHER-OBSERVATIONS-MCP-R001
 @pytest.mark.spec("CONN-WEATHER-OBSERVATIONS-MCP-R001")
-@pytest.mark.parametrize(("basin", "prefix"), [("atlc", "al"), ("epac", "ep"), ("cpac", "cp")])
+@pytest.mark.parametrize(
+    ("basin", "prefix"), [("atlc", "al"), ("epac", "ep"), ("cpac", "cp")]
+)
 def test_basin_names_widen_to_their_prefix(basin: str, prefix: str) -> None:
     http = MagicMock()
     http.get.return_value.json.return_value = {"features": []}
@@ -157,7 +159,9 @@ def test_point_observation_reads_the_open_meteo_service() -> None:
     ("latitude", "longitude"),
     [(91.0, 0.0), (-91.0, 0.0), (0.0, 181.0), (0.0, -181.0)],
 )
-def test_coordinates_outside_their_ranges_refuse(latitude: float, longitude: float) -> None:
+def test_coordinates_outside_their_ranges_refuse(
+    latitude: float, longitude: float
+) -> None:
     with pytest.raises(ValueError):
         Api(MagicMock()).get_point_observation(latitude, longitude)
 

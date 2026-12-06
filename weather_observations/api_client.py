@@ -20,7 +20,7 @@ Read-only throughout: every feed is a public document, there is no write
 path. The current storms become :CycloneAdvisoryEvent facts and each advisory
 forecast point one :Prediction fact of the medulla geospatial-v1 vocabulary
 through :mod:`weather_observations.connector_sources`; the connector never
-re-declares a domain class (CONN-WEATHER-OBSERVATIONS-MCP-R002/R003).
+redeclares a domain class (CONN-WEATHER-OBSERVATIONS-MCP-R002/R003).
 """
 
 from __future__ import annotations
@@ -79,7 +79,11 @@ def _forecast_record(feature: dict[str, Any]) -> dict[str, Any]:
         forecast_hours: int | None = int(str(properties.get("tau")).strip())
     except (TypeError, ValueError):
         forecast_hours = None
-    title = f"{storm_name} +{forecast_hours:g} h" if forecast_hours is not None else storm_name
+    title = (
+        f"{storm_name} +{forecast_hours:g} h"
+        if forecast_hours is not None
+        else storm_name
+    )
     return {
         "forecast_id": properties.get("idp_source"),
         "title": title,
@@ -128,7 +132,9 @@ class Api:
         payload = self._http.get(FORECAST_QUERY_URL, params=params).json()
         return {"forecasts": [_forecast_record(f) for f in payload.get("features", [])]}
 
-    def get_point_observation(self, latitude: float, longitude: float) -> dict[str, Any]:
+    def get_point_observation(
+        self, latitude: float, longitude: float
+    ) -> dict[str, Any]:
         """GET https://api.open-meteo.com/v1/forecast: current point weather.
 
         A plain read with no source declaration: point weather stays in the

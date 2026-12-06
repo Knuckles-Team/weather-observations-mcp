@@ -14,7 +14,7 @@ are absolute-URL reads on their own hosts.
 
 Each current storm becomes one `CycloneAdvisoryEvent` fact and each advisory
 forecast point one `Prediction` fact of the medulla geospatial-v1 vocabulary
-through the declared source mappings — the connector never re-declares a
+through the declared source mappings — the connector never redeclares a
 domain class, models cyclones only (never people), and leaves bounded sweeps,
 durable receipts and the retention window to the SDK and the engine. Raw point
 weather stays outside the geospatial rollup: the Open-Meteo point tool is a

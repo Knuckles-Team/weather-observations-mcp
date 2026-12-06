@@ -3,7 +3,7 @@
 The NHC streams map onto the medulla geospatial-v1 vocabulary: each current
 storm becomes one :CycloneAdvisoryEvent and each advisory forecast point one
 :Prediction (MEDULLA-GEOSPATIAL-R001) through the `ontology_class` hints,
-never by re-declaring a class here. The declared fields carry the datatype
+never by redeclaring a class here. The declared fields carry the datatype
 properties (eventMagnitude from the storm's knots winds, predictedFor from
 the forecast's valid time); the storm's reported position materializes at
 certification time from the source's position fields — an edge, never a

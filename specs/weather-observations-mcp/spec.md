@@ -34,7 +34,7 @@ R005) — the connector holds no retention code of its own.
 - Binds the medulla contract `specs/geospatial-world-model/contracts/connector-geospatial-mapping.md`
   (MEDULLA-GEOSPATIAL-R001 vocabulary, MEDULLA-GEOSPATIAL-R002 shapes): the
   streams map onto `:CycloneAdvisoryEvent` and `:Prediction`; they never
-  re-declare a domain class.
+  redeclare a domain class.
 - Binds the scion-sdk contract `specs/scion-source-ingest/contracts/geospatial-live-feed.md`
   (SCION-SOURCE-INGEST-R018): the source declarations and the `ontology_class`
   hints follow the geospatial live-feed family convention; the resolver accepts

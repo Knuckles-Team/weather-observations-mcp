@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=84.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weather-observations-mcp"
+version = "0.1.0"
+description = "MCP connector for the NOAA/NHC weather feeds: cyclone advisories and forecast positions."
+readme = "README.md"
+requires-python = ">=3.12, <3.15"
+dependencies = ["scion-sdk[mcp]>=0.13.0,<0.14"]
+
+[project.license]
+text = "MIT"
+
+# The SDK serves the declared connector: `weather-observations-mcp` starts the server.
+[project.scripts]
+weather-observations-mcp = "scion_sdk.cli:serve"
+
+# The one declared identity: the entry-point name is the fleet name.
+[project.entry-points."scion_sdk.connector"]
+weather-observations-mcp = "weather_observations:connector"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["weather_observations*"]
+
+[tool.setuptools.package-data]
+weather_observations = ["prompts/*.json", "skills/**/*", "ontology/**/*"]

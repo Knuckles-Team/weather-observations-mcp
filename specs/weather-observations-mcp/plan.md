@@ -46,3 +46,18 @@ family convention: scion-sdk SCION-SOURCE-INGEST-R018/R018.1.
   never a second copy of the domain classes (the medulla mapping contract).
 - No retention code: the window fact is governed engine-side (R005).
 - Public documents need no token: `NoAuth`, no secret in source or config.
+- Naming deviation, resolved: the scaffold ran the service-track name
+  `weather-observations` for the onboarding, service and image assets while
+  the repository and package track is `weather-observations-mcp` (the
+  pyproject pip name, console script and entry point). The fleet-facing
+  identity is now aligned to `weather-observations-mcp` on the sibling
+  convention (`<repo>-mcp`): the image installs and runs the published
+  distribution, the onboarding repository URL names the real repository
+  (the non-mcp repository does not exist), and the arbora connector/server
+  entry plus the Kubernetes server identity (service, ingress, cluster DNS,
+  allowed hosts, probe host, image and secret-store key) carry the aligned
+  name. The in-repo directory track names and internal asset names
+  (prompt, skill and ontology file names, the spec area directory) keep the
+  scaffolded service track — they are paths and internal labels, not
+  fleet-facing identity. Deployment prerequisite: the secret store holds
+  the key `weather-observations-mcp` before the first apply.

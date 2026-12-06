@@ -1,6 +1,6 @@
 # Add under subdirectories.arbora (connectors) and selectors in all three copies.
 repository:
-  url: https://github.com/Knuckles-Team/weather-observations.git
+  url: https://github.com/Knuckles-Team/weather-observations-mcp.git
   description: MCP connector for Weather Observations.
 selectors:
   agent-connectors:

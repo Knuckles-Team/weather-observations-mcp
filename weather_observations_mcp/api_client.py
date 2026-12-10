@@ -19,7 +19,7 @@ binding geospatial-live-feed contract admits no parallel weather vocabulary).
 Read-only throughout: every feed is a public document, there is no write
 path. The current storms become :CycloneAdvisoryEvent facts and each advisory
 forecast point one :Prediction fact of the medulla geospatial-v1 vocabulary
-through :mod:`weather_observations.connector_sources`; the connector never
+through :mod:`weather_observations_mcp.connector_sources`; the connector never
 redeclares a domain class (CONN-WEATHER-OBSERVATIONS-MCP-R002/R003).
 """
 

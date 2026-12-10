@@ -4,14 +4,14 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 ## Grounding
 
-- Entry point: `weather_observations/auth.py:9` builds the client; the SDK serves one tool per `Api` method.
-- Caller: `weather_observations/api_client.py:101` (`Api`) holds the three served read operations.
-- Caller: `weather_observations/api_client.py:67` (`_forecast_record`) normalizes forecast points before declaring.
-- Contract: `weather_observations/connector_contracts.py:22` declares the tool-use contract and its two typed refusals.
-- Contract: `weather_observations/connector_contracts.py:69` declares the data locations for the two sources.
-- Data store: none. The connector keeps no state; `weather_observations/api_client.py:101` reads public documents through the SDK client.
-- Data declaration: `weather_observations/connector_sources.py:25` holds `SOURCES`, the two declared ingest sources.
-- Data declaration: `weather_observations/ontology/weather-observations.ttl` holds the bookkeeping ontology, bound by `CONN-WEATHER-OBSERVATIONS-MCP-R003`.
+- Entry point: `weather_observations_mcp/auth.py:9` builds the client; the SDK serves one tool per `Api` method.
+- Caller: `weather_observations_mcp/api_client.py:101` (`Api`) holds the three served read operations.
+- Caller: `weather_observations_mcp/api_client.py:67` (`_forecast_record`) normalizes forecast points before declaring.
+- Contract: `weather_observations_mcp/connector_contracts.py:22` declares the tool-use contract and its two typed refusals.
+- Contract: `weather_observations_mcp/connector_contracts.py:69` declares the data locations for the two sources.
+- Data store: none. The connector keeps no state; `weather_observations_mcp/api_client.py:101` reads public documents through the SDK client.
+- Data declaration: `weather_observations_mcp/connector_sources.py:25` holds `SOURCES`, the two declared ingest sources.
+- Data declaration: `weather_observations_mcp/ontology/weather-observations.ttl` holds the bookkeeping ontology, bound by `CONN-WEATHER-OBSERVATIONS-MCP-R003`.
 - SDK error path: `Api` methods run in `scion_sdk/mcp/_method_invoke.py:136` with no exception handling. The middleware at `scion_sdk/mcp/middleware.py:125` keeps three kinds of error as they are (`scion_sdk/mcp/middleware.py:59`). They are an error with an integer `code` and string `reason`, a `PermissionError` and a `ToolError`. A plain `ValueError` or `TypeError` reaches the FastMCP handler (`fastmcp/server/middleware/error_handling.py:105`). The caller then sees JSON-RPC error -32602 `Invalid params` with the exception text. No code under `scion_sdk/mcp/` reads `ToolStep.refusals`. The `Refusal` entries only feed the contracts graph (`scion_sdk/surface_contracts/__init__.py:335`).
 - Existing rows: `CONN-WEATHER-OBSERVATIONS-MCP-R001` to `CONN-WEATHER-OBSERVATIONS-MCP-R004` in [requirements.md](requirements.md).
 - Cross-repo row: `MEDULLA-GEOSPATIAL-R001` (vocabulary) and `MEDULLA-GEOSPATIAL-R005` (retention window).
@@ -19,8 +19,8 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 ## Assumptions
 
-- A-1: The NHC feeds and the point service need no credential. Status: resolved-by-fact `weather_observations/auth.py:11` (`NoAuth`). Decision: no secret in source or config.
-- A-2: A storm-or-basin value outside the NHC character set must not reach the query. Status: resolved-by-fact `weather_observations/api_client.py:35`. Decision: the contract names the refusal `UNKNOWN_BASIN_OR_STORM`; the call raises a plain `ValueError`, served as -32602 `Invalid params` (D-4).
+- A-1: The NHC feeds and the point service need no credential. Status: resolved-by-fact `weather_observations_mcp/auth.py:11` (`NoAuth`). Decision: no secret in source or config.
+- A-2: A storm-or-basin value outside the NHC character set must not reach the query. Status: resolved-by-fact `weather_observations_mcp/api_client.py:35`. Decision: the contract names the refusal `UNKNOWN_BASIN_OR_STORM`; the call raises a plain `ValueError`, served as -32602 `Invalid params` (D-4).
 - A-3: The map service host differs from the base URL. Status: decided D-1. Decision: read it by absolute URL, as the Api docstring states.
 - A-4: Point weather stays outside the geospatial rollup. Status: decided D-2. Decision: the Open-Meteo tool has no source declaration.
 - A-5: The engine owns retention of advisory facts. Status: resolved-by-fact `MEDULLA-GEOSPATIAL-R005`. Decision: the connector holds no retention code.
@@ -43,7 +43,7 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 - cross-repo-index: none found; the index is absent locally and the cited MEDULLA and SCION rows are bound by seam
 - constitution: none found
 - ecosystem-boundaries: none found; the connector owns calls and mappings only, medulla owns the vocabulary
-- C-1: The repository and spec directory are `weather-observations-mcp` while the package directory is `weather_observations/`. Resolution: decided D-3.
+- C-1: The repository and spec directory are `weather-observations-mcp` while the package directory is `weather_observations_mcp/`. Resolution: decided D-3.
 - C-2: The contract names `UNKNOWN_BASIN_OR_STORM` and `OUT_OF_RANGE_COORDINATES`, but the Api raises plain `ValueError` and the SDK does not map the codes. Resolution: decided D-4.
 
 ## Decisions

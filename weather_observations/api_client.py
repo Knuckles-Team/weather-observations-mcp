@@ -32,7 +32,7 @@ from typing import Any
 # sequence (al052026). The storm-or-basin argument is the query-injection
 # guard: only these two character sets reach the ArcGIS `where` clause, and
 # each becomes a fully quoted LIKE pattern.
-_STORM_ID = re.compile(r"^(?:al|ep|cp)\d{6}$")
+_STORM_ID = re.compile(r"(?:al|ep|cp)\d{6}")
 #: The NHC basin names, widened to their storm-id prefixes.
 _BASIN_PREFIX = {"atlc": "al", "epac": "ep", "cpac": "cp"}
 
@@ -53,7 +53,7 @@ POINT_CURRENT_FIELDS = (
 
 def _forecast_where(basin_or_id: str) -> str:
     """The guarded ArcGIS `where` clause for a storm id or a basin name."""
-    if _STORM_ID.match(basin_or_id):
+    if _STORM_ID.fullmatch(basin_or_id):
         return f"idp_source LIKE '{basin_or_id}-%'"
     prefix = _BASIN_PREFIX.get(basin_or_id)
     if prefix is not None:

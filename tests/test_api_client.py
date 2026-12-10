@@ -111,7 +111,16 @@ def test_advisory_forecasts_normalize_their_records() -> None:
 @pytest.mark.spec("CONN-WEATHER-OBSERVATIONS-MCP-R001")
 @pytest.mark.parametrize(
     "name",
-    ["al52026", "al0520267", "AL052026", "wl052026", "atlc;drop", "al052026'", ""],
+    [
+        "al52026",
+        "al0520267",
+        "AL052026",
+        "wl052026",
+        "atlc;drop",
+        "al052026'",
+        "",
+        "al052026\n",
+    ],
 )
 def test_an_argument_outside_the_nhc_character_set_refuses(name: str) -> None:
     with pytest.raises(ValueError):

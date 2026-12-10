@@ -1,0 +1,29 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/weather-observations#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# weather-observations-mcp ontology — this connector's OWN admin/lifecycle record.
+# It does NOT redeclare the geospatial domain classes: the NHC streams map onto
+# medulla's geospatial-v1 classes :CycloneAdvisoryEvent (storms) and
+# :Prediction (forecast positions) (geospatial-v1.ttl, MEDULLA-GEOSPATIAL-R001)
+# through `weather_observations/connector_sources`'s `ontology_class` hint —
+# never by duplicating a class here. See CONN-WEATHER-OBSERVATIONS-MCP-R003 and the
+# binding contracts: medulla
+# specs/geospatial-world-model/contracts/connector-geospatial-mapping.md and
+# scion-sdk specs/scion-source-ingest/contracts/geospatial-live-feed.md.
+#
+# Ethics boundary: this connector models cyclone events and forecast positions
+# only — no stream maps onto a person class and no record names a natural
+# person as its subject (CONN-WEATHER-OBSERVATIONS-MCP-R004).
+
+:WeatherObservationsSyncRun a owl:Class ;
+    rdfs:subClassOf core:Event ;
+    rdfs:label "Weather Observations Sync Run" ;
+    rdfs:comment "One bounded sweep of an NHC weather feed: a durable record of the ask and its checkpoint, not the ingested data itself." .
+
+:syncsStream a owl:ObjectProperty ;
+    rdfs:label "syncs stream" ;
+    rdfs:comment "Links a Weather Observations SyncRun to the feed it swept (current storms or advisory forecasts)." ;
+    rdfs:domain :WeatherObservationsSyncRun ;
+    rdfs:range core:Event .

@@ -1,0 +1,9 @@
+# arbora fleet onboarding entry for one connector.
+{
+  "connector": "weather-observations-mcp",
+  "server": "weather-observations-mcp",
+  "transport": "streamable-http",
+  "url": "http://weather-observations-mcp.apps.svc/mcp",
+  "namespaces": "lazy",
+  "coverage_gate": "ARBORA-FLEET-R060"
+}

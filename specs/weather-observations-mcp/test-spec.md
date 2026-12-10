@@ -16,3 +16,12 @@
 SDK-generated behavior tests (fleet name, content, ontology, source, startup,
 version) run from the SDK pytest plugin in any environment that installs it;
 this repository copies none of them.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-WEATHER-OBSERVATIONS-MCP-R001` | `CONN-WEATHER-OBSERVATIONS-MCP-R001` (guards refuse before any request) | n/a: the SDK client owns upstream outage handling | n/a: each call is stateless | `CONN-WEATHER-OBSERVATIONS-MCP-R001` (a feature with missing fields yields null values) | n/a: every call is a read | `CONN-WEATHER-OBSERVATIONS-MCP-R001` (the forecast query caps at 500 records) | n/a: public documents, no credential | n/a: the feed URLs are the only coupling |
+| `CONN-WEATHER-OBSERVATIONS-MCP-R002` | n/a: declarations are static data | `CONN-WEATHER-OBSERVATIONS-MCP-R001` (the sources name the served tools) | n/a: declarations are immutable | n/a: the SDK lifecycle owns partial sweeps | n/a: the SDK lifecycle owns receipts | n/a: the SDK lifecycle bounds the sweep | n/a: no credential in the declaration | `CONN-WEATHER-OBSERVATIONS-MCP-R002` (a class change fails the declared-source test) |
+| `CONN-WEATHER-OBSERVATIONS-MCP-R003` | n/a: the ontology is static data | n/a: the file ships in the package | n/a: the file is immutable | n/a: the file loads whole or not at all | n/a: loading is a read | n/a: no I/O bound | n/a: no credential | n/a: bookkeeping classes only, no stored data to migrate |
+| `CONN-WEATHER-OBSERVATIONS-MCP-R004` | n/a: the check reads static declarations | `CONN-WEATHER-OBSERVATIONS-MCP-R002` (the check reads the declared sources) | n/a: the check is a read | n/a: the check is all or nothing | n/a: the check is repeatable | n/a: no I/O bound | `CONN-WEATHER-OBSERVATIONS-MCP-R004` (no person class is reachable) | n/a: no stored data |

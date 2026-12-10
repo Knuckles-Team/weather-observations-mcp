@@ -1,6 +1,84 @@
-# CONN-WEATHER-OBSERVATIONS-MCP — Plan
+# CONN-WEATHER-OBSERVATIONS-MCP — Implementation plan
 
-## Architecture
+Governing spec: [spec.md](spec.md). Rows: [requirements.md](requirements.md).
+Component: Connector
+Code: ../../weather_observations/api_client.py ../../weather_observations/connector_sources.py ../../tests/test_api_client.py
+
+## Summary
+
+The connector serves three read-only NOAA and Open-Meteo tools and declares two ingest sources that map storms and forecast points onto geospatial-v1 classes. A fleet agent reaches it through arbora. The runtime owner is `scion-sdk`, whose client factory and source lifecycle this package reuses.
+
+## Technical Context
+
+- **Language/Version**: Python 3.12–3.14
+- **Primary Dependencies**: `scion-sdk`
+- **Storage**: N/A; the connector keeps no state
+- **Testing**: pytest with a mocked HTTP client; the SDK plugin covers SDK behavior
+- **Target Platform**: Linux containers built by the fleet pipeline
+- **Project Type**: connector (MCP server)
+- **Performance Goals**: one request per tool call; the forecast query caps at 500 records
+- **Constraints**: read-only; no credential; no network in tests
+- **Scale/Scope**: three tools, two sources
+
+## Constitution Check
+
+- One owner per concept: pass. The connector owns calls and mappings; medulla owns the vocabulary.
+- Connectors depend on the SDK only: pass.
+- No ratchets: pass. The rows add no suppression.
+
+## Project Structure
+
+```text
+weather_observations/api_client.py         existing  Api, guards, forecast normalization
+weather_observations/auth.py               existing  client from SDK components
+weather_observations/connector_contracts.py existing tool-use contract and refusals
+weather_observations/connector_sources.py  existing  declared ingest sources
+weather_observations/ontology/             existing  bookkeeping ontology
+weather_observations/prompts/              existing  operator and steward prompts
+weather_observations/skills/               existing  packaged skills
+tests/test_api_client.py                   existing  offline tests
+```
+
+## Phase 0: Research
+
+No unknowns remain. [research.md](research.md) grounds each touched file and cross-repo row.
+
+## Phase 1: Design
+
+- **Owner:** weather-observations-mcp owns every row; scion-sdk owns the runtime.
+- **Cohesion:** one `Api` class; pure helpers build the query and the flat records.
+- **Dependency direction:** the package depends on scion-sdk only.
+- **Interface depth:** None. The SDK serves one tool per `Api` method.
+- **Special cases:** guard refusals happen before any request.
+- **State:** none.
+- **Environment:** Python 3.12–3.14; tests mock the HTTP client.
+
+## Phase 2: Task approach
+
+`tasks.md` holds one task line per row, producer first: the Api, then the sources, then the ontology and the ethics check.
+
+## Complexity Tracking
+
+None. The constitution check passed.
+
+## Build contract
+
+The repository pre-commit hooks apply. The offline suite (`pytest -q`) needs no network, and each row has a bound test that exists and runs.
+
+## Production caller chain
+
+1. A fleet agent reaches the server through arbora over MCP.
+2. The SDK serves each `Api` method as a tool from `weather_observations/api_client.py`.
+3. The tool reads the public document through the client built in `weather_observations/auth.py`.
+4. The SDK loads `weather_observations/connector_sources.py::SOURCES` for ingest.
+
+## Cross-repo seams
+
+- medulla geospatial mapping contract: `MEDULLA-GEOSPATIAL-R001`, `MEDULLA-GEOSPATIAL-R002`.
+- scion-sdk live-feed family convention: `SCION-SOURCE-INGEST-R018`.
+
+
+## Architecture (detail)
 
 `weather_observations/api_client.py` holds one method per NOAA/NHC feed
 operation with the storm-or-basin character-set guard, the coordinate

@@ -1,6 +1,10 @@
 # CONN-WEATHER-OBSERVATIONS-MCP — Tasks
 
-- [x] **CONN-WEATHER-OBSERVATIONS-MCP-R001:** One tool per feed operation, with the storm-or-basin character-set guard and the coordinate range-checks.
-- [x] **CONN-WEATHER-OBSERVATIONS-MCP-R002:** The declared sources map onto the geospatial `CycloneAdvisoryEvent` and `Prediction` classes.
-- [x] **CONN-WEATHER-OBSERVATIONS-MCP-R003:** The ontology declares lifecycle bookkeeping only.
-- [x] **CONN-WEATHER-OBSERVATIONS-MCP-R004:** The ethics boundary: cyclones, never people.
+Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requirements.md](requirements.md).
+
+Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task per row; the Api comes first.
+
+- [x] T001 [US1] CONN-WEATHER-OBSERVATIONS-MCP-R001 Three feed tools with the character-set guard and range checks.
+- [x] T002 [US2] CONN-WEATHER-OBSERVATIONS-MCP-R002 Declared sources map onto the geospatial classes.
+- [x] T003 [US2] CONN-WEATHER-OBSERVATIONS-MCP-R003 Ontology declares lifecycle bookkeeping only.
+- [x] T004 [US3] CONN-WEATHER-OBSERVATIONS-MCP-R004 Ethics boundary: cyclones, never people.

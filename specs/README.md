@@ -1,3 +1,3 @@
 # Specifications
 
-- [`CONN-WEATHER-OBSERVATIONS`](weather-observations/spec.md) — Weather Observations connector tools.
+- [`CONN-WEATHER-OBSERVATIONS-MCP`](weather-observations-mcp/spec.md) — Weather Observations connector tools.

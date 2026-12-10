@@ -20,8 +20,8 @@ Never write code for a row that is not SPECIFIED in this repository's `specs/`. 
 
 ## Connector
 
-Weather Observations connector. The operations are the methods of `weather_observations/api_client.py`; the SDK
-serves one tool per method. `weather_observations/auth.py` builds the client, `weather_observations/connector_sources.py`
+Weather Observations connector. The operations are the methods of `weather_observations_mcp/api_client.py`; the SDK
+serves one tool per method. `weather_observations_mcp/auth.py` builds the client, `weather_observations_mcp/connector_sources.py`
 declares the data sources. Everything else is an SDK component or a shared pipelines file.
 
 ## Release

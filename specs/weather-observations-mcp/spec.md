@@ -22,8 +22,8 @@ A caller reads the feeds through the served tools
 `weather_observations_get_current_storms`,
 `weather_observations_get_advisory_forecasts` and
 `weather_observations_get_point_observation`
-(`weather_observations/api_client.py`); the SDK serves one tool per `Api`
-method and the declared sources (`weather_observations/connector_sources.py`)
+(`weather_observations_mcp/api_client.py`); the SDK serves one tool per `Api`
+method and the declared sources (`weather_observations_mcp/connector_sources.py`)
 through `connector://resources`. Ingestion rides the SDK source lifecycle
 (SCION-SOURCE-INGEST-R001: bounded extract, durable receipts, checkpoint
 advance); the retention window is a governed engine fact (MEDULLA-GEOSPATIAL-

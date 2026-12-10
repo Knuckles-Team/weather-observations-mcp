@@ -8,15 +8,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from weather_observations.api_client import (
+from weather_observations_mcp.api_client import (
     POINT_CURRENT_FIELDS,
     POINT_OBSERVATION_URL,
     Api,
 )
-from weather_observations.connector_contracts import LOCATIONS
-from weather_observations.connector_sources import SOURCES
+from weather_observations_mcp.connector_contracts import LOCATIONS
+from weather_observations_mcp.connector_sources import SOURCES
 
-PKG = Path(__file__).resolve().parents[1] / "weather_observations"
+PKG = Path(__file__).resolve().parents[1] / "weather_observations_mcp"
 
 FORECAST_QUERY_URL = (
     "https://mapservices.weather.noaa.gov/tropical/rest/services/tropical/"

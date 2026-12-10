@@ -2,7 +2,7 @@
 
 Governing spec: [spec.md](spec.md). Rows: [requirements.md](requirements.md).
 Component: Connector
-Code: ../../weather_observations/api_client.py ../../weather_observations/connector_sources.py ../../tests/test_api_client.py
+Code: ../../weather_observations_mcp/api_client.py ../../weather_observations_mcp/connector_sources.py ../../tests/test_api_client.py
 
 ## Summary
 
@@ -29,13 +29,13 @@ The connector serves three read-only NOAA and Open-Meteo tools and declares two 
 ## Project Structure
 
 ```text
-weather_observations/api_client.py         existing  Api, guards, forecast normalization
-weather_observations/auth.py               existing  client from SDK components
-weather_observations/connector_contracts.py existing tool-use contract and refusals
-weather_observations/connector_sources.py  existing  declared ingest sources
-weather_observations/ontology/             existing  bookkeeping ontology
-weather_observations/prompts/              existing  operator and steward prompts
-weather_observations/skills/               existing  packaged skills
+weather_observations_mcp/api_client.py         existing  Api, guards, forecast normalization
+weather_observations_mcp/auth.py               existing  client from SDK components
+weather_observations_mcp/connector_contracts.py existing tool-use contract and refusals
+weather_observations_mcp/connector_sources.py  existing  declared ingest sources
+weather_observations_mcp/ontology/             existing  bookkeeping ontology
+weather_observations_mcp/prompts/              existing  operator and steward prompts
+weather_observations_mcp/skills/               existing  packaged skills
 tests/test_api_client.py                   existing  offline tests
 ```
 
@@ -68,9 +68,9 @@ The repository pre-commit hooks apply. The offline suite (`pytest -q`) needs no 
 ## Production caller chain
 
 1. A fleet agent reaches the server through arbora over MCP.
-2. The SDK serves each `Api` method as a tool from `weather_observations/api_client.py`.
-3. The tool reads the public document through the client built in `weather_observations/auth.py`.
-4. The SDK loads `weather_observations/connector_sources.py::SOURCES` for ingest.
+2. The SDK serves each `Api` method as a tool from `weather_observations_mcp/api_client.py`.
+3. The tool reads the public document through the client built in `weather_observations_mcp/auth.py`.
+4. The SDK loads `weather_observations_mcp/connector_sources.py::SOURCES` for ingest.
 
 ## Cross-repo seams
 
@@ -80,17 +80,17 @@ The repository pre-commit hooks apply. The offline suite (`pytest -q`) needs no 
 
 ## Architecture (detail)
 
-`weather_observations/api_client.py` holds one method per NOAA/NHC feed
+`weather_observations_mcp/api_client.py` holds one method per NOAA/NHC feed
 operation with the storm-or-basin character-set guard, the coordinate
 range-checks, and the forecast-point normalization (flat records built in
-the Api before declaring). `weather_observations/auth.py` builds the client
+the Api before declaring). `weather_observations_mcp/auth.py` builds the client
 from SDK components (`NoAuth` — the feeds are public documents). The SDK
 `Connector` and `run` entry serve one tool per method, the prompts, skills,
 ontology resources and the source declarations.
 
 ## Interfaces
 
-Entry point `scion_sdk.connector`: `weather-observations-mcp = "weather_observations:connector"`.
+Entry point `scion_sdk.connector`: `weather-observations-mcp = "weather_observations_mcp:connector"`.
 Settings: `WEATHER_OBSERVATIONS_BASE_URL`. Tools:
 `weather_observations_get_current_storms`,
 `weather_observations_get_advisory_forecasts`,

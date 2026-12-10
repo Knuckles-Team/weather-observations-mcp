@@ -20,7 +20,7 @@ plain read with no source declaration. See `specs/weather-observations-mcp/`.
 
 ## Tools
 
-The SDK serves one tool per `Api` method of `weather_observations/api_client.py`, named `<prefix>_<method>`. Every tool is read-only.
+The SDK serves one tool per `Api` method of `weather_observations_mcp/api_client.py`, named `<prefix>_<method>`. Every tool is read-only.
 
 | Tool | What it does |
 |---|---|
@@ -30,7 +30,7 @@ The SDK serves one tool per `Api` method of `weather_observations/api_client.py`
 
 ## Data sources
 
-Declared in `weather_observations/connector_sources.py` and served as `connector://resources`.
+Declared in `weather_observations_mcp/connector_sources.py` and served as `connector://resources`.
 
 | Source | Tool | Record type |
 |---|---|---|

@@ -67,7 +67,7 @@ keep that path and test name in sync when changing the starter operations.
 - Keep the MCP surface aligned with `scion-sdk`.
 - Validate environment and TLS settings before provider calls.
 - Mock external provider calls in tests; never use live credentials in a local gate.
-- Keep `weather_observations/skills/` package data intact when adding skills.
+- Keep `weather_observations_mcp/skills/` package data intact when adding skills.
 - Documentation lives under `pages/` and is published by the shared Pages
   workflow; source status records live under `specs/`.
 - The scaffold leaves `shared_theme_enabled: false` because the shared Pages

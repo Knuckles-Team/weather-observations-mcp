@@ -15,7 +15,7 @@ The connector declares two sources. Source `weather_nhc_storms` has `record_type
 
 ## Authoritative types
 
-`weather_observations/connector_sources.py::SOURCES` and `weather_observations/connector_contracts.py::LOCATIONS`.
+`weather_observations_mcp/connector_sources.py::SOURCES` and `weather_observations_mcp/connector_contracts.py::LOCATIONS`.
 
 ## Test vectors
 

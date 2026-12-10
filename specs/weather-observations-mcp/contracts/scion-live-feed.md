@@ -15,7 +15,7 @@ Each source declaration comes from the SDK `source_meta` helper with an `ontolog
 
 ## Authoritative types
 
-`weather_observations/connector_sources.py::SOURCES`.
+`weather_observations_mcp/connector_sources.py::SOURCES`.
 
 ## Test vectors
 

@@ -22,11 +22,11 @@ weather-observations-mcp = "scion_sdk.cli:serve"
 
 # The one declared identity: the entry-point name is the fleet name.
 [project.entry-points."scion_sdk.connector"]
-weather-observations-mcp = "weather_observations:connector"
+weather-observations-mcp = "weather_observations_mcp:connector"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["weather_observations*"]
+include = ["weather_observations_mcp*"]
 
 [tool.setuptools.package-data]
-weather_observations = ["prompts/*.json", "skills/**/*", "ontology/**/*"]
+weather_observations_mcp = ["prompts/*.json", "skills/**/*", "ontology/**/*"]

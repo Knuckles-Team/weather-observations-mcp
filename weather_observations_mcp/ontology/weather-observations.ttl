@@ -7,7 +7,7 @@
 # It does NOT redeclare the geospatial domain classes: the NHC streams map onto
 # medulla's geospatial-v1 classes :CycloneAdvisoryEvent (storms) and
 # :Prediction (forecast positions) (geospatial-v1.ttl, MEDULLA-GEOSPATIAL-R001)
-# through `weather_observations/connector_sources`'s `ontology_class` hint —
+# through `weather_observations_mcp/connector_sources`'s `ontology_class` hint —
 # never by duplicating a class here. See CONN-WEATHER-OBSERVATIONS-MCP-R003 and the
 # binding contracts: medulla
 # specs/geospatial-world-model/contracts/connector-geospatial-mapping.md and

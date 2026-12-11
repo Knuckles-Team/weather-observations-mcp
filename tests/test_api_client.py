@@ -7,6 +7,7 @@ from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
+from scion_sdk.exceptions import RefusalError
 
 from weather_observations_mcp.api_client import (
     POINT_CURRENT_FIELDS,
@@ -123,8 +124,9 @@ def test_advisory_forecasts_normalize_their_records() -> None:
     ],
 )
 def test_an_argument_outside_the_nhc_character_set_refuses(name: str) -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(RefusalError) as caught:
         Api(MagicMock()).get_advisory_forecasts(name)
+    assert caught.value.reason == "UNKNOWN_BASIN_OR_STORM"
 
 
 # spec: CONN-WEATHER-OBSERVATIONS-MCP-R001
@@ -171,8 +173,9 @@ def test_point_observation_reads_the_open_meteo_service() -> None:
 def test_coordinates_outside_their_ranges_refuse(
     latitude: float, longitude: float
 ) -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(RefusalError) as caught:
         Api(MagicMock()).get_point_observation(latitude, longitude)
+    assert caught.value.reason == "OUT_OF_RANGE_COORDINATES"
 
 
 # spec: CONN-WEATHER-OBSERVATIONS-MCP-R002

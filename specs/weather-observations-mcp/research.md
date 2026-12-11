@@ -51,7 +51,7 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 - D-1: The map service host differs from the base URL, so the Api reads it by absolute URL.
 - D-2: The Open-Meteo tool has no source declaration, because point weather stays outside the geospatial rollup.
 - D-3: The package keeps its scaffold directory name; the plan records the naming decision.
-- D-4: The contract codes document the refusals. The wire carries -32602 `Invalid params` with the `ValueError` text. Mapping codes onto errors belongs to scion-sdk.
+- D-4: The contract codes document the refusals. The wire carries -32602 `Invalid params` with the `ValueError` text. Mapping codes onto errors belongs to scion-sdk. (Superseded by CONN-WEATHER-OBSERVATIONS-MCP-R005: SDK 0.16 ships `RefusalError`, so the declared `UNKNOWN_BASIN_OR_STORM` and `OUT_OF_RANGE_COORDINATES` refusals now ride the typed-refusal exception and carry their codes.)
 - D-5: The cross-repo rows stay cited as written. The `contract-coverage` gate and the cross-repo index check them once the index is available.
 
 ## Alternatives

@@ -28,6 +28,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from scion_sdk.exceptions import RefusalError
+
 # An NHC storm id: the basin letters al/ep/cp plus the six-digit season and
 # sequence (al052026). The storm-or-basin argument is the query-injection
 # guard: only these two character sets reach the ArcGIS `where` clause, and
@@ -58,9 +60,10 @@ def _forecast_where(basin_or_id: str) -> str:
     prefix = _BASIN_PREFIX.get(basin_or_id)
     if prefix is not None:
         return f"idp_source LIKE '{prefix}%'"
-    raise ValueError(
+    raise RefusalError(
+        "UNKNOWN_BASIN_OR_STORM",
         f"{basin_or_id!r} is neither an NHC storm id (al/ep/cp plus six "
-        "digits) nor a basin name (atlc, epac, cpac)"
+        "digits) nor a basin name (atlc, epac, cpac)",
     )
 
 
@@ -142,9 +145,14 @@ class Api:
         rollup. Coordinates are range-checked; anything outside refuses.
         """
         if not -90.0 <= latitude <= 90.0:
-            raise ValueError(f"latitude {latitude} is outside -90..90")
+            raise RefusalError(
+                "OUT_OF_RANGE_COORDINATES", f"latitude {latitude} is outside -90..90"
+            )
         if not -180.0 <= longitude <= 180.0:
-            raise ValueError(f"longitude {longitude} is outside -180..180")
+            raise RefusalError(
+                "OUT_OF_RANGE_COORDINATES",
+                f"longitude {longitude} is outside -180..180",
+            )
         params = {
             "latitude": latitude,
             "longitude": longitude,
